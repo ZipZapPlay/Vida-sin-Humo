@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Sin Humo | Tu Camino a la Libertad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Cargamos Lucide Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #10b981;
+            --accent: #f43f5e;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+            --danger: #991b1b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(16, 185, 129, 0.8)), 
+                        url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 160px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            font-weight: 800;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--secondary);
+            margin: 15px auto 0;
+            border-radius: 10px;
+        }
+
+        /* Secciones de Contenido */
+        .content-card {
+            background: var(--white);
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+            margin-bottom: 80px;
+        }
+
+        .section-danger {
+            border-left: 12px solid var(--accent);
+        }
+
+        .section-success {
+            border-left: 12px solid var(--secondary);
+        }
+
+        .narrative p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            text-align: justify;
+            color: var(--text-main);
+        }
+
+        .narrative strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .disease-list {
+            background: #fff5f5;
+            padding: 40px;
+            border-radius: 25px;
+            margin: 40px 0;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        .disease-list h3 {
+            color: var(--danger);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+        }
+
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            list-style: none;
+        }
+
+        .disease-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-weight: 600;
+            color: #450a0a;
+            font-size: 1.1rem;
+        }
+
+        .disease-item span {
+            font-weight: 400;
+            font-size: 0.95rem;
+            display: block;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        /* Línea de Tiempo */
+        .timeline {
+            position: relative;
+            margin-bottom: 80px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            align-items: flex-start;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .time-tag {
+            min-width: 160px;
+            font-weight: 900;
+            color: var(--secondary);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            padding-top: 5px;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Consejos */
+        .tips-section {
+            background: var(--primary);
+            color: white;
+            border-radius: 40px;
+            padding: 80px 60px;
+            margin-bottom: 80px;
+        }
+
+        .tips-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 25px;
+        }
+
+        .tip-icon {
+            color: var(--secondary);
+            flex-shrink: 0;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .tip-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        /* Calculadora */
+        .calculator-box {
+            background: var(--white);
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.15);
+        }
+
+        .results-card {
+            background: var(--primary);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .results-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+        }
+
+        .results-card .amount {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            display: block;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        footer {
+            background: #020617;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        @media (max-width: 850px) {
+            .calc-grid { grid-template-columns: 1fr; }
+            .timeline-item { flex-direction: column; }
+            .time-tag { min-width: auto; padding-bottom: 10px; }
+            .content-card { padding: 35px; }
+            .tips-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="hero-content">
+        <h1>Vida Sin Humo</h1>
+        <p>Una guía exhaustiva para comprender la magnitud del impacto del tabaco y las herramientas definitivas para recuperar una vida de plenitud, salud y libertad financiera.</p>
+    </div>
+</header>
+
+<div class="container">
+    
+    <!-- SECCIÓN 1: IMPACTO NEGATIVO (EXTENDIDO) -->
+    <section id="impacto-negativo" class="content-card section-danger">
+        <h2>El impacto destructivo del tabaco</h2>
+        <div class="narrative">
+            <p>
+                El tabaquismo no es simplemente un mal hábito; es una <strong>enfermedad crónica y sistémica</strong> que actúa como un veneno de acción lenta en el organismo. Al encender un cigarrillo, no solo inhalas nicotina, sino un cóctel químico de arsénico, formaldehído y alquitrán que se adhiere a los tejidos más profundos de tus pulmones. Estos compuestos pasan inmediatamente al torrente sanguíneo, alterando la viscosidad de la sangre y promoviendo la formación de placas de ateroma en las arterias.
+            </p>
+            <p>
+                A nivel celular, el tabaco provoca un <strong>estrés oxidativo masivo</strong>. Las células pierden su capacidad de reparación genética, lo que explica por qué el fumador envejece prematuramente: la piel pierde colágeno, los dientes se debilitan y la capacidad de cicatrización disminuye drásticamente. Pero el verdadero peligro reside en las patologías que se gestan silenciosamente durante años.
+            </p>
+            
+            <div class="disease-list">
+                <h3><i data-lucide="alert-triangle"></i> Enfermedades específicas y sus riesgos:</h3>
+                <ul class="disease-grid">
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> Cáncer Pulmonar y de Vías Altas
+                            <span>Responsable del 85% de los casos de cáncer de pulmón. Afecta también laringe y esófago.</span>
+                        </div>
+                    </li>
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> EPOC y Enfisema
+                            <span>Destrucción irreversible de los alvéolos. La respiración se vuelve una lucha constante por aire.</span>
+                        </div>
+                    </li>
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> Cardiopatía Isquémica
+                            <span>Aumenta hasta 4 veces el riesgo de muerte súbita y ataques cardíacos fulminantes.</span>
+                        </div>
+                    </li>
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> Ictus Cerebrovascular
+                            <span>Deterioro de la elasticidad de los vasos cerebrales, aumentando el riesgo de parálisis o muerte.</span>
+                        </div>
+                    </li>
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> Diabetes Tipo 2
+                            <span>El tabaquismo aumenta la resistencia a la insulina y complica el control de la glucosa.</span>
+                        </div>
+                    </li>
+                    <li class="disease-item">
+                        <div>
+                            <i data-lucide="activity"></i> Disfunción Eréctil e Infertilidad
+                            <span>Daña la circulación periférica necesaria para la función sexual y degrada la calidad del ADN.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <p>
+                <strong>El impacto en tu entorno: El Fumador Pasivo.</strong> Es fundamental comprender que el humo que exhalas y el que desprende el cigarrillo encendido es incluso más tóxico que el que inhalas. Tu familia, especialmente los niños, absorben estas toxinas. El <strong>humo de segunda mano</strong> aumenta el riesgo de muerte súbita del lactante, asma severa e infecciones de oído recurrentes. Estás, sin quererlo, condicionando la salud futura de tus seres queridos y reduciendo su calidad de vida de forma directa y medible.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: BENEFICIOS DE DEJARLO (EXTENDIDO) -->
+    <section id="beneficios" class="content-card section-success">
+        <h2>La transformación hacia la salud</h2>
+        <div class="narrative">
+            <p>
+                El cuerpo humano posee una capacidad de regeneración asombrosa una vez que se retira la agresión constante del tabaco. Al dejarlo, inicias un proceso de <strong>desintoxicación integral</strong>. La piel, antes asfixiada por la falta de oxígeno, recupera su tono rosado y su firmeza en cuestión de semanas. Tus ojos brillan más, tus dientes dejan de acumular manchas y tu aliento se vuelve limpio, eliminando el estigma social del olor a tabaco rancio.
+            </p>
+            <p>
+                En el plano físico, notarás una <strong>explosión de energía</strong>. Al normalizarse los niveles de monóxido de carbono, tu sangre transporta oxígeno de manera eficiente a los músculos y al cerebro. Esto se traduce en una mayor claridad mental, mejor capacidad de concentración y una resistencia física que te permitirá volver a disfrutar del deporte o simplemente de caminar sin fatiga.
+            </p>
+            <p>
+                <strong>Beneficios Psicológicos y Emocionales:</strong> La mayor recompensa es recuperar la <strong>libertad</strong>. Dejarás de ser esclavo de un horario marcado por la nicotina. Desaparecerá la ansiedad de buscar estancos o lugares para fumar. Ganarás una inmensa autoestima al demostrarte que eres capaz de vencer una adicción poderosa. Esta fortaleza mental se traslada a otros aspectos de tu vida, haciéndote más resiliente ante el estrés y mejorando tu bienestar general.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: CRONOLOGÍA DE RECUPERACIÓN -->
+    <section>
+        <h2>Cronología detallada de la victoria</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-tag">20 Minutos</div>
+                <div class="timeline-content">
+                    <h4>Estabilización Hemodinámica</h4>
+                    <p>Tu presión arterial y frecuencia cardíaca se normalizan. La temperatura de tus manos y pies aumenta al mejorar la circulación periférica.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-tag">24 Horas</div>
+                <div class="timeline-content">
+                    <h4>Desintoxicación del Carbono</h4>
+                    <p>El monóxido de carbono es expulsado de tu sistema. El nivel de oxígeno en sangre sube a niveles óptimos, reduciendo el riesgo de arritmias.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-tag">3 Meses</div>
+                <div class="timeline-content">
+                    <h4>Renacimiento Pulmonar</h4>
+                    <p>La función pulmonar aumenta hasta un 30%. Desaparece la tos del fumador y el moco acumulado. Los cilios pulmonares vuelven a funcionar.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-tag">5 Años</div>
+                <div class="timeline-content">
+                    <h4>Seguridad Vascular</h4>
+                    <p>El riesgo de sufrir un ictus cerebral se reduce al nivel de un no fumador. Las arterias recuperan gran parte de su elasticidad original.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-tag">10 Años</div>
+                <div class="timeline-content">
+                    <h4>Prevención Oncológica</h4>
+                    <p>El riesgo de morir por cáncer de pulmón cae a la mitad. También disminuye drásticamente el riesgo de cáncer de páncreas y riñón.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONSEJOS EXTENDIDOS -->
+    <section class="tips-section">
+        <h2>Estrategias para el éxito definitivo</h2>
+        <div class="tips-list">
+            <div class="tip-item">
+                <i data-lucide="target" class="tip-icon" size="32"></i>
+                <div>
+                    <h4>Planificación y Mapeo de Hábitos</h4>
+                    <p>No confíes solo en la fuerza de voluntad. Identifica qué momentos del día (después de comer, al conducir) son de alto riesgo y sustituye el hábito por una acción positiva como beber agua o masticar regaliz natural.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i data-lucide="brain" class="tip-icon" size="32"></i>
+                <div>
+                    <h4>Gestión de la Ansiedad (Craving)</h4>
+                    <p>Recuerda que las ganas intensas de fumar duran solo de 3 a 5 minutos. Utiliza técnicas de respiración profunda 4-7-8 o distracciones cognitivas rápidas para superar ese pico de ansiedad sin ceder.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i data-lucide="users" class="tip-icon" size="32"></i>
+                <div>
+                    <h4>Crea un Entorno de No Fumador</h4>
+                    <p>Limpia tu casa, coche y ropa para eliminar el olor a humo. Informa a tus amigos fumadores de tu decisión y pídeles que no te ofrezcan ni fumen delante de ti durante las primeras semanas.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i data-lucide="dumbbell" class="tip-icon" size="32"></i>
+                <div>
+                    <h4>Reemplazo con Actividad Física</h4>
+                    <p>El deporte libera endorfinas y dopamina de forma natural, compensando la caída de los niveles de nicotina. Además, el ejercicio te recordará por qué necesitas tus pulmones limpios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: CALCULADORA -->
+    <section id="calculadora" class="calculator-box">
+        <h2>💰 Tu Libertad Financiera</h2>
+        <p style="text-align: center; margin-bottom: 40px; opacity: 0.8; font-size: 1.15rem; max-width: 700px; margin-left: auto; margin-right: auto;">El tabaco es una fuga de capital masiva. Calcula el patrimonio que podrías construir en 2026 simplemente invirtiendo el dinero de tu adicción.</p>
+        <div class="calc-grid">
+            <div class="inputs">
+                <div class="input-group">
+                    <label>Cigarrillos consumidos al día</label>
+                    <input type="number" id="cigarros" value="20" oninput="calculate()">
+                </div>
+                <div class="input-group">
+                    <label>Precio actual del paquete (20u)</label>
+                    <input type="number" id="precio" value="5.50" step="0.10" oninput="calculate()">
+                </div>
+            </div>
+            <div class="results-card">
+                <p style="font-size: 1.1rem; opacity: 0.9;">Ahorro Proyectado al Año</p>
+                <span class="amount" id="ahorro-anual">2.007,50 €</span>
+                <p style="margin-top: 25px; opacity: 0.9; font-size: 1.1rem; line-height: 1.4;">
+                    En 10 años habrás ahorrado más de <strong id="ahorro-decada" style="color: var(--secondary);">20.000 €</strong>.
+                    <br><br>
+                    <small>Evitarás inhalar <span id="total-cigarros" style="font-weight: 800; color: var(--secondary);">7.300</span> cigarrillos anuales.</small>
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div style="max-width: 900px; margin: 0 auto;">
+        <p style="font-size: 1.8rem; font-weight: 800; margin-bottom: 25px; letter-spacing: -1px;">
+            "La libertad es el derecho a elegir una vida mejor."
+        </p>
+        <p style="font-weight: 600;">&copy; 2026 Vida Sin Humo - Iniciativa Global por la Salud</p>
+        <div style="margin-top: 40px; opacity: 0.6; font-size: 0.9rem; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+            Aviso Médico: Los datos proporcionados son informativos y basados en estudios clínicos generales. El abandono del tabaco puede requerir supervisión médica, especialmente si se padecen enfermedades previas. No dudes en contactar con las líneas de ayuda nacionales para el abandono del tabaco.
+        </div>
+    </div>
+</footer>
+
+<script>
+    window.onload = function() {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+        calculate();
+    };
+
+    function calculate() {
+        const cigarrosInput = document.getElementById('cigarros');
+        const precioInput = document.getElementById('precio');
+        
+        if (!cigarrosInput || !precioInput) return;
+
+        const cigarros = parseFloat(cigarrosInput.value) || 0;
+        const precio = parseFloat(precioInput.value) || 0;
+
+        const costoPorCigarro = precio / 20;
+        const ahorroDiario = cigarros * costoPorCigarro;
+        const ahorroAnual = ahorroDiario * 365;
+        const ahorroDecada = ahorroAnual * 10;
+        const totalCigarrosAnual = cigarros * 365;
+
+        const ahorroElement = document.getElementById('ahorro-anual');
+        const ahorroDecadaElement = document.getElementById('ahorro-decada');
+        const totalCigElement = document.getElementById('total-cigarros');
+
+        const formatter = new Intl.NumberFormat('es-ES', {
+            style: 'currency',
+            currency: 'EUR'
+        });
+
+        if (ahorroElement) ahorroElement.innerText = formatter.format(ahorroAnual);
+        if (ahorroDecadaElement) ahorroDecadaElement.innerText = formatter.format(ahorroDecada);
+        if (totalCigElement) totalCigElement.innerText = new Intl.NumberFormat('es-ES').format(totalCigarrosAnual);
+    }
+</script>
+
+</body>
+</html>
